@@ -1,0 +1,41 @@
+[package]
+name = "declarator"
+version = "0.0.1"
+edition = "2024"
+description = "Claude Code sentinel - pre-edit intent declaration via MCP + ticket binding"
+license = "MIT"
+
+[[bin]]
+name = "declarator"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = ">=4", features = ["derive"] }
+serde = { version = ">=1", features = ["derive"] }
+serde_json = ">=1"
+# rmcp = ">=0" # MCP server crate. Phase 1 Issue confirms language choice (Rust vs Node).
+
+[dev-dependencies]
+tempfile = ">=3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+absolute_paths = "deny"
+cast_possible_truncation = "deny"
+redundant_closure_for_method_calls = "deny"
+filter_map_next = "deny"
+flat_map_option = "deny"
+manual_filter_map = "deny"
+manual_find_map = "deny"
+wildcard_imports = "deny"
+enum_glob_use = "deny"
+str_to_string = "deny"
+needless_pass_by_value = "deny"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,8 @@
+.DS_Store
+.yomu/
+.claude/
+docs/
+target/
+workspace/
+review-report.md
+.declarator/
